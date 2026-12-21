@@ -8,12 +8,20 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the gate: one UTF-8 line of 1-160 chars, not only whitespace."""
+    if not 1 <= len(line) <= 160:
+        raise ValueError(f"line is {len(line)} chars, gate allows 1-160")
+    if not line.strip() or "\n" in line:
+        raise ValueError("line must be a single non-blank line")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert LINE.strip()
+    line = validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
